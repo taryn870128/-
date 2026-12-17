@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可愛風荷蘭四日旅遊小書（Day 9 - Day 12）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 全域可愛手帳風字體與點點背景 */
+        body {
+            font-family: 'Zen Maru Gothic', 'ui-rounded', 'Hiragino Maru Gothic ProN', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+            background-color: #FFFDF7;
+            background-image: radial-gradient(#F3E8D2 1.25px, transparent 1.25px);
+            background-size: 20px 20px;
+            color: #4A3F35;
+        }
+
+        /* 紙膠帶裝飾效果 */
+        .washi-tape {
+            height: 22px;
+            width: 96px;
+            border-radius: 3px;
+            opacity: 0.85;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        /* 手帳貼紙卡片陰影與互動 */
+        .sticker-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .sticker-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(74, 63, 53, 0.13);
+        }
+
+        /* 柔和漂浮動畫 */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .float-icon {
+            animation: floatSlow 3.2s ease-in-out infinite;
+        }
+
+        /* 可愛插畫圖卡點點與網格底紋 */
+        .illust-dots {
+            background-image: radial-gradient(rgba(74, 63, 53, 0.11) 1.5px, transparent 1.5px);
+            background-size: 12px 12px;
+        }
+        .illust-grid {
+            background-image:
+                linear-gradient(rgba(74, 63, 53, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(74, 63, 53, 0.06) 1px, transparent 1px);
+            background-size: 14px 14px;
+        }
+
+        /* 隱藏橫向捲軸但保留滑動功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* 印章彈出動畫 */
+        @keyframes popStamp {
+            0% { transform: scale(0.5) rotate(-14deg); opacity: 0; }
+            70% { transform: scale(1.1) rotate(-6deg); opacity: 1; }
+            100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+        }
+        .stamp-badge {
+            animation: popStamp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* 平滑展開/收合動畫容器 */
+        .expand-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+        .expand-panel.open {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+        .expand-panel-inner {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16 selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- 頂部可愛手帳風 Header -->
+    <header class="relative pt-10 pb-6 px-4 max-w-4xl mx-auto">
+        <div class="relative bg-white/95 backdrop-blur-sm rounded-[2rem] border-2 border-amber-200/80 shadow-md px-6 py-8 sm:px-10 text-center overflow-hidden">
+            <!-- 紙膠帶裝飾 -->
+            <div class="washi-tape bg-amber-200/90 absolute -top-2 left-6 -rotate-6"></div>
+            <div class="washi-tape bg-pink-200/90 absolute -top-2 right-6 rotate-6"></div>
+
+            <!-- 小圖示與標題 -->
+            <div class="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold px-3.5 py-1.5 rounded-full mb-3 float-icon">
+                <span>🇳🇱</span>
+                <span>3/31 – 4/3・30 項展品看點＆歷史深度升級版</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-[#4A3F35]">
+                可愛風荷蘭四日旅遊小書（Day 9 - Day 12）
+            </h1>
+            <p class="mt-2.5 text-sm sm:text-base text-[#7A6B5E] max-w-2xl mx-auto leading-relaxed">
+                從倫敦搭上歐洲之星前進荷蘭！四大重點景點擴充至 30 個必看展品與亮點，每項皆附「欣賞看點」與「歷史背景小故事」雙區塊 🌷
+            </p>
+
+            <!-- 四日預估總花費小統計 -->
+            <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-2 bg-[#FFFDF7] border border-amber-200/80 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold text-[#5C4F44]">
+                <span class="text-amber-700">💰 四日交通＆門票預估：</span>
+                <span class="bg-amber-100/80 text-amber-900 px-2.5 py-0.5 rounded-full">£68</span>
+                <span class="bg-emerald-100/80 text-emerald-900 px-2.5 py-0.5 rounded-full">€148.50</span>
+                <span class="bg-pink-100/80 text-pink-900 px-2.5 py-0.5 rounded-full">＋ KKDAY $1,659（或官方 €38.5）</span>
+            </div>
+
+            <!-- 總集章打卡進度條 -->
+            <div class="mt-5 max-w-md mx-auto bg-[#FFF9ED] border-2 border-dashed border-amber-300 rounded-2xl p-4 text-left">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-bold text-[#4A3F35] flex items-center gap-1.5">
+                        <span>🎟️</span> 總集章打卡進度條
+                    </span>
+                    <span id="progress-text" class="text-sm font-black text-amber-600 bg-white px-2.5 py-0.5 rounded-full border border-amber-200">
+                        0 / 58
+                    </span>
+                </div>
+                <div class="w-full h-3.5 bg-amber-100 rounded-full overflow-hidden border border-amber-200/70">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 via-violet-400 to-pink-400 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                </div>
+                <div class="mt-2 flex items-center justify-between text-xs text-[#8C7B6B]">
+                    <span id="progress-msg">點擊行程與 30 個必看展品收集印章吧 ✨</span>
+                    <button id="reset-btn" type="button" class="underline hover:text-amber-700 font-medium cursor-pointer">
+                        重置紀錄
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 黏性分類篩選列 -->
+    <nav class="sticky top-0 z-30 bg-[#FFFDF7]/92 backdrop-blur-md border-b border-amber-100/80 py-3 px-4 mb-6 shadow-sm">
+        <div class="max-w-4xl mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" id="filter-tabs">
+            <!-- 由 JS 動態生成 -->
+        </div>
+    </nav>
+
+    <!-- 主要內容區：Day 9 - Day 12 -->
+    <main id="days-container" class="max-w-4xl mx-auto px-4 space-y-10">
+        <!-- 由 JS 動態生成 -->
+    </main>
+
+    <!-- 頁尾祝福 -->
+    <footer class="mt-16 px-4 max-w-4xl mx-auto text-center">
+        <div class="inline-block bg-white/90 border-2 border-dashed border-amber-200 rounded-3xl px-6 py-5 shadow-sm">
+            <p class="text-base sm:text-lg font-bold text-[#4A3F35]">🌷 祝你在荷蘭遇見最美鬱金香花海與滿滿驚喜！</p>
+            <p class="text-xs text-[#8C7B6B] mt-1.5">全部插畫皆為內建可愛 SVG 向量圖（100% 離線不破圖）• 打卡進度自動儲存在瀏覽器中</p>
+        </div>
+    </footer>
+
+    <!-- 自訂提示訊息框（取代 alert/confirm） -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+        <div class="bg-[#4A3F35] text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+            <span id="toast-icon">✨</span>
+            <span id="toast-text">已更新</span>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_KEY = 'netherlands_cute_guide_stamps_v3_30exhibits';
+
+            // 100% 離線可愛扁平風 SVG 插畫圖卡
+            const svgIcons = {
+                'subway': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <rect x="30" y="28" width="60" height="54" rx="14" fill="#FDE68A" stroke="#B45309" stroke-width="3"/>
+                    <rect x="38" y="38" width="44" height="22" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
+                    <circle cx="44" cy="70" r="4.5" fill="#F59E0B"/>
+                    <circle cx="76" cy="70" r="4.5" fill="#F59E0B"/>
+                    <line x1="38" y1="90" x2="82" y2="90" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                'eurostar': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <path d="M22 72 Q22 44 58 44 H88 Q98 44 98 62 V72 Z" fill="#1E3A8A" stroke="#1E293B" stroke-width="3"/>
+                    <path d="M22 62 H98" stroke="#FACC15" stroke-width="5"/>
+                    <rect x="36" y="48" width="16" height="10" rx="3" fill="#BAE6FD"/>
+                    <rect x="58" y="48" width="16" height="10" rx="3" fill="#BAE6FD"/>
+                    <rect x="80" y="48" width="12" height="10" rx="3" fill="#BAE6FD"/>
+                    <line x1="20" y1="80" x2="100" y2="80" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>`,
+                'rijksmuseum': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <polygon points="60,22 24,46 96,46" fill="#F59E0B" stroke="#92400E" stroke-width="3" stroke-linejoin="round"/>
+                    <rect x="26" y="46" width="68" height="44" rx="4" fill="#FEF3C7" stroke="#92400E" stroke-width="3"/>
+                    <path d="M50 90 V66 Q60 56 70 66 V90 Z" fill="#78350F"/>
+                    <rect x="34" y="56" width="10" height="14" rx="3" fill="#3B82F6"/>
+                    <rect x="76" y="56" width="10" height="14" rx="3" fill="#3B82F6"/>
+                    <circle cx="60" cy="36" r="5" fill="#FFFFFF"/>
+                </svg>`,
+                'annefrank': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <rect x="32" y="26" width="56" height="68" rx="6" fill="#FCA5A5" stroke="#991B1B" stroke-width="3"/>
+                    <rect x="32" y="26" width="12" height="68" rx="3" fill="#DC2626"/>
+                    <rect x="54" y="42" width="24" height="18" rx="3" fill="#FEF3C7" stroke="#991B1B" stroke-width="2"/>
+                    <line x1="58" y1="48" x2="74" y2="48" stroke="#991B1B" stroke-width="2"/>
+                    <line x1="58" y1="54" x2="70" y2="54" stroke="#991B1B" stroke-width="2"/>
+                    <circle cx="72" cy="76" r="4" fill="#FDE047"/>
+                </svg>`,
+                'dinner': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <circle cx="60" cy="64" r="28" fill="#FFFFFF" stroke="#D97706" stroke-width="3"/>
+                    <circle cx="60" cy="64" r="20" fill="#FEF3C7"/>
+                    <path d="M50 66 Q60 54 70 66 Z" fill="#F59E0B"/>
+                    <line x1="24" y1="40" x2="24" y2="86" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="96" y1="40" x2="96" y2="86" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="96" cy="40" r="5" fill="#D97706"/>
+                </svg>`,
+                'train': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <rect x="28" y="34" width="64" height="44" rx="10" fill="#FACC15" stroke="#1E3A8A" stroke-width="3"/>
+                    <rect x="34" y="42" width="52" height="16" rx="4" fill="#1E3A8A"/>
+                    <rect x="38" y="45" width="18" height="10" rx="2" fill="#BAE6FD"/>
+                    <rect x="64" y="45" width="18" height="10" rx="2" fill="#BAE6FD"/>
+                    <circle cx="42" cy="68" r="4" fill="#FFFFFF"/>
+                    <circle cx="78" cy="68" r="4" fill="#FFFFFF"/>
+                </svg>`,
+                'depot': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <path d="M26 36 H94 L82 86 H38 Z" fill="#A7F3D0" stroke="#059669" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M32 36 Q60 44 88 36" fill="none" stroke="#047857" stroke-width="2.5"/>
+                    <path d="M40 52 Q60 66 80 52" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="22" y1="86" x2="98" y2="86" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>`,
+                'cubes': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <polygon points="60,24 88,40 60,56 32,40" fill="#FDE047" stroke="#A16207" stroke-width="2.5" stroke-linejoin="round"/>
+                    <polygon points="32,40 60,56 60,84 32,68" fill="#FACC15" stroke="#A16207" stroke-width="2.5" stroke-linejoin="round"/>
+                    <polygon points="88,40 60,56 60,84 88,68" fill="#EAB308" stroke="#A16207" stroke-width="2.5" stroke-linejoin="round"/>
+                    <rect x="52" y="76" width="16" height="18" rx="2" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
+                </svg>`,
+                'markthal': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <path d="M22 86 V56 Q22 24 60 24 Q98 24 98 56 V86 H82 V56 Q82 40 60 40 Q38 40 38 56 V86 Z" fill="#FDE68A" stroke="#059669" stroke-width="3"/>
+                    <path d="M38 86 V56 Q38 40 60 40 Q82 40 82 56 V86 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/>
+                    <circle cx="52" cy="32" r="3" fill="#F43F5E"/>
+                    <circle cx="60" cy="30" r="3" fill="#10B981"/>
+                    <circle cx="68" cy="32" r="3" fill="#F59E0B"/>
+                </svg>`,
+                'chinatown': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <rect x="30" y="42" width="10" height="48" rx="2" fill="#DC2626" stroke="#7F1D1D" stroke-width="2"/>
+                    <rect x="80" y="42" width="10" height="48" rx="2" fill="#DC2626" stroke="#7F1D1D" stroke-width="2"/>
+                    <path d="M20 44 Q60 32 100 44 L94 52 H26 Z" fill="#F59E0B" stroke="#92400E" stroke-width="2.5"/>
+                    <circle cx="60" cy="62" r="9" fill="#EF4444" stroke="#FDE047" stroke-width="2"/>
+                </svg>`,
+                'pearl': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <circle cx="60" cy="54" r="24" fill="#1E293B"/>
+                    <path d="M40 48 Q56 24 80 38 Q74 52 54 50 Z" fill="#3B82F6"/>
+                    <path d="M58 32 Q80 28 84 48 L74 52 Z" fill="#FDE047"/>
+                    <circle cx="58" cy="58" r="14" fill="#FDE68A"/>
+                    <circle cx="53" cy="56" r="2" fill="#1E293B"/>
+                    <circle cx="63" cy="56" r="2" fill="#1E293B"/>
+                    <circle cx="69" cy="68" r="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+                </svg>`,
+                'ridderzaal': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <polygon points="60,24 38,52 82,52" fill="#B45309" stroke="#78350F" stroke-width="2.5"/>
+                    <rect x="38" y="52" width="44" height="30" fill="#FDE68A" stroke="#78350F" stroke-width="2.5"/>
+                    <rect x="30" y="34" width="10" height="48" fill="#D97706" stroke="#78350F" stroke-width="2"/>
+                    <rect x="80" y="34" width="10" height="48" fill="#D97706" stroke="#78350F" stroke-width="2"/>
+                    <path d="M22 86 Q60 80 98 86 V94 H22 Z" fill="#38BDF8"/>
+                </svg>`,
+                'market': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <path d="M36 44 H84 L78 90 H42 Z" fill="#6EE7B7" stroke="#047857" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M46 44 Q60 22 74 44" fill="none" stroke="#047857" stroke-width="3"/>
+                    <circle cx="52" cy="38" r="6" fill="#EF4444"/>
+                    <circle cx="68" cy="38" r="6" fill="#FACC15"/>
+                </svg>`,
+                'windmill': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <polygon points="48,46 72,46 80,92 40,92" fill="#A78BFA" stroke="#5B21B6" stroke-width="3" stroke-linejoin="round"/>
+                    <circle cx="60" cy="46" r="8" fill="#7C3AED"/>
+                    <line x1="30" y1="16" x2="90" y2="76" stroke="#5B21B6" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="90" y1="16" x2="30" y2="76" stroke="#5B21B6" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="60" cy="46" r="4" fill="#FDE047"/>
+                </svg>`,
+                'vangogh': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <rect x="44" y="68" width="32" height="26" rx="10" fill="#FCD34D" stroke="#92400E" stroke-width="3"/>
+                    <line x1="60" y1="68" x2="60" y2="42" stroke="#15803D" stroke-width="4"/>
+                    <circle cx="60" cy="36" r="15" fill="#FACC15" stroke="#CA8A04" stroke-width="2.5"/>
+                    <circle cx="60" cy="36" r="7" fill="#92400E"/>
+                    <circle cx="40" cy="48" r="10" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>
+                    <circle cx="80" cy="48" r="10" fill="#FBBF24" stroke="#CA8A04" stroke-width="2"/>
+                </svg>`,
+                'redlight': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <rect x="34" y="34" width="52" height="58" rx="6" fill="#FECDD3" stroke="#9F1239" stroke-width="3"/>
+                    <rect x="44" y="46" width="32" height="36" rx="4" fill="#F43F5E" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <circle cx="60" cy="34" r="6" fill="#FB7185"/>
+                    <path d="M26 34 H94 L84 22 H36 Z" fill="#9F1239"/>
+                </svg>`,
+                'bus': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <rect x="24" y="38" width="72" height="38" rx="10" fill="#F472B6" stroke="#9D174D" stroke-width="3"/>
+                    <rect x="32" y="46" width="16" height="12" rx="3" fill="#FFFFFF"/>
+                    <rect x="52" y="46" width="16" height="12" rx="3" fill="#FFFFFF"/>
+                    <rect x="72" y="46" width="16" height="12" rx="3" fill="#FFFFFF"/>
+                    <circle cx="40" cy="78" r="8" fill="#1F2937"/>
+                    <circle cx="80" cy="78" r="8" fill="#1F2937"/>
+                </svg>`,
+                'tulip': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <line x1="60" y1="62" x2="60" y2="96" stroke="#16A34A" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M60 84 Q42 74 36 62 Q48 64 60 76" fill="#4ADE80" stroke="#16A34A" stroke-width="2"/>
+                    <path d="M60 84 Q78 74 84 62 Q72 64 60 76" fill="#4ADE80" stroke="#16A34A" stroke-width="2"/>
+                    <path d="M40 44 Q40 24 52 36 Q60 20 68 36 Q80 24 80 44 Q80 68 60 68 Q40 68 40 44 Z" fill="#F472B6" stroke="#BE185D" stroke-width="3" stroke-linejoin="round"/>
+                </svg>`,
+                'walk': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <rect x="26" y="42" width="22" height="50" fill="#FDE68A" stroke="#92400E" stroke-width="2.5"/>
+                    <polygon points="26,42 37,26 48,42" fill="#F59E0B" stroke="#92400E" stroke-width="2.5"/>
+                    <rect x="48" y="34" width="24" height="58" fill="#FBCFE8" stroke="#9D174D" stroke-width="2.5"/>
+                    <polygon points="48,34 60,18 72,34" fill="#EC4899" stroke="#9D174D" stroke-width="2.5"/>
+                    <rect x="72" y="46" width="22" height="46" fill="#BAE6FD" stroke="#0369A1" stroke-width="2.5"/>
+                    <polygon points="72,46 83,30 94,46" fill="#38BDF8" stroke="#0369A1" stroke-width="2.5"/>
+                </svg>`,
+                'applepie': `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.85"/>
+                    <path d="M26 70 Q60 30 94 70 Z" fill="#F59E0B" stroke="#92400E" stroke-width="3" stroke-linejoin="round"/>
+                    <rect x="24" y="70" width="72" height="16" rx="6" fill="#FDE68A" stroke="#92400E" stroke-width="3"/>
+                    <circle cx="60" cy="36" r="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                </svg>`
+            };
+
+            // Day 9 - Day 12 完整資料（四大重點景點共 30 個展品/亮點）
+            const daysData = [
+                {
+                    id: 'day-9',
+                    dayLabel: 'Day 9',
+                    date: '3/31（週三）',
+                    title: '阿姆斯特丹初見面＆經典博物館',
+                    emoji: '🚂',
+                    costSummary: '交通 £68｜門票 €41.5',
+                    tagline: '從倫敦搭上歐洲之星跨海前進荷蘭，第一天就直衝《夜巡》與安妮之家！',
+                    theme: {
+                        headerBg: '#FEF3C7',
+                        bodyBg: '#FFFBEB',
+                        storyBg: '#FFFDF0',
+                        accent: '#F59E0B',
+                        accentDark: '#B45309',
+                        border: '#FDE68A',
+                        tabActive: 'bg-amber-400 text-amber-950 border-amber-500 shadow-sm'
+                    },
+                    items: [
+                        {
+                            id: 'd9-1', time: '06:00 - 06:30', title: '住宿 → St Pancras International', icon: 'subway',
+                            costTag: '交通費 £3',
+                            desc: '一早搭車前往倫敦聖潘克拉斯國際車站，準備辦理歐洲之星出境通關。',
+                            mapQuery: 'St Pancras International Station London'
+                        },
+                        {
+                            id: 'd9-2', time: '08:16 - 13:20', title: '倫敦 → 阿姆斯特丹（歐洲之星）', icon: 'eurostar',
+                            costTag: '歐洲之星 £65',
+                            desc: '搭乘高速跨海列車穿越英法海底隧道直達荷蘭阿姆斯特丹中央車站，展開荷蘭四日遊！',
+                            mapQuery: 'Amsterdam Centraal'
+                        },
+                        {
+                            id: 'd9-3', time: '15:00 - 17:00', title: '荷蘭國家博物館 Rijksmuseum', icon: 'rijksmuseum',
+                            hours: '09:00 – 17:00', costTag: '門票 €25',
+                            desc: '1885 年遷入阿姆斯特丹博物館廣場宏偉建築，完整展現荷蘭中世紀至 20 世紀歷史與藝術。',
+                            mapQuery: 'Rijksmuseum Amsterdam',
+                            expandable: {
+                                btnLabel: '✨ 點我看必看展品與歷史小故事',
+                                intro: '1885年遷入阿姆斯特丹博物館廣場宏偉建築，完整展現荷蘭中世紀至20世紀歷史與藝術，以下精選 8 大必看鎮館亮點！',
+                                highlights: [
+                                    {
+                                        id: 'ex-rm-1', title: '林布蘭《夜巡》（The Night Watch）', era: '1642年・榮譽畫廊',
+                                        look: '打破傳統民兵並排站立的呆板構圖，運用極致戲劇化明暗對比，把目光聚焦在隊長、副官與人群中發光的神秘金衣小女孩身上。',
+                                        story: '原畫題其實描繪的是白天出動巡邏的民兵隊，但百年來表層清漆氧化變深才被誤稱為「夜巡」。1715 年為了塞進市政廳兩扇門之間，左右兩側還被無情裁切，至今仍是博物館最具話題的鎮館巨作。'
+                                    },
+                                    {
+                                        id: 'ex-rm-2', title: '維梅爾《倒牛奶的女僕》（The Milkmaid）', era: 'c. 1660年・榮譽畫廊',
+                                        look: '細看窗邊傾瀉而下的柔和光線，麵包籃與陶瓷罐上的「白色小光點」立體得像在發光；經典群青藍圍裙與檸檬黃上衣配色超級療癒！',
+                                        story: '畫中女僕專注倒牛奶的寧靜日常，展現了維梅爾罕見使用昂貴「青金石」研磨藍色顏料的奢華。這幅畫當年曾是阿姆斯特丹富商珍藏，也是全球最受喜愛的黃金時代風俗畫之一。'
+                                    },
+                                    {
+                                        id: 'ex-rm-3', title: '林布蘭《猶太新娘》（The Jewish Bride）', era: 'c. 1665–1669年・榮譽畫廊',
+                                        look: '走近看男子金黃色衣袖上「厚塗法」堆疊出的立體金光質感，彷彿能觸摸到布料織紋，兩人溫柔的擁抱充滿深沉情感。',
+                                        story: '畫中主角的真實身分至今仍是謎團，多數人推測是荷蘭富豪夫妻扮裝成聖經中的以撒與利百加。梵谷當年看到這幅畫時感動到熱淚盈眶，甚至說願意用十年壽命換取在畫前坐兩週！'
+                                    },
+                                    {
+                                        id: 'ex-rm-4', title: '揚・阿塞林《受威脅的天鵝》（The Threatened Swan）', era: 'c. 1650年・榮譽畫廊',
+                                        look: '雪白大天鵝張開雙翅、脖子繃緊地護住鳥巢裡的蛋，逆光羽毛質感細膩到像會飛出來，動感張力十足。',
+                                        story: '後世人在畫上加上了政治題字，把這隻勇敢的天鵝解讀成象徵荷蘭政治家約翰·德·維特抵禦外敵的化身，因此這幅畫更成為 1800 年荷蘭國家博物館的前身「第一件正式入藏品」！'
+                                    },
+                                    {
+                                        id: 'ex-rm-5', title: '揚・斯汀《快樂的家庭》（The Merry Family）', era: '1668年・榮譽畫廊',
+                                        look: '畫面裡大人小孩一起唱歌、吹笛、喝酒笑鬧，地面散落著杯盤，每個人的表情都生動到像會發出聲音一樣有趣！',
+                                        story: '壁爐上方掛著一句荷蘭諺語「大人怎麼唱，小孩怎麼吹」，其實是畫家幽默提醒父母要以身作則。荷蘭語甚至用「揚・斯汀的家」來形容熱鬧又有點混亂的快樂家庭！'
+                                    },
+                                    {
+                                        id: 'ex-rm-6', title: '彼得羅內拉・奧特曼的娃娃屋', era: 'c. 1686–1710年・黃金時代工藝區',
+                                        look: '別以為只是兒童玩具！這座兩公尺高的微縮豪宅裡有真實銀製餐具、台夫特迷你瓷器與可使用的廚房鍋具，連壁畫都是大師親手繪製。',
+                                        story: '由富商妻子彼得羅內拉耗費近 25 年重金打造，花費據說足以買下阿姆斯特丹運河旁一棟真正的豪宅！當時這類娃娃屋是貴婦展示財富與家庭管理品味的珍貴收藏。'
+                                    },
+                                    {
+                                        id: 'ex-rm-7', title: '台夫特藍陶鬱金香花瓶（Delftware Tulip Vase）', era: 'c. 1690–1700年・裝飾藝術區',
+                                        look: '高聳層疊的金字塔造型，每一層都有獨立的小花嘴，剛好能優雅插進一枝枝嬌貴的鬱金香，藍白釉彩精緻絕倫。',
+                                        story: '17 世紀荷蘭正值「鬱金香狂熱」與中國青花瓷輸入潮，荷蘭工匠結合兩者創造出這種專為炫耀稀有鬱金香而生的豪華花器，當時只有王公貴族才負擔得起！'
+                                    },
+                                    {
+                                        id: 'ex-rm-8', title: '庫佩斯圖書館（Cuypers Library）', era: '1885年・館內歷史藝術圖書館',
+                                        look: '挑高四層的鑄鐵螺旋梯與雕花欄杆，搭配拱形玻璃天窗灑落的自然光，宛如走進古典電影與《美女與野獸》的夢幻藏書閣！',
+                                        story: '由建築師皮埃爾・庫佩斯（Pierre Cuypers）設計，是荷蘭規模最大、歷史最悠久的藝術史研究圖書館，至今仍對公眾開放安靜參觀（提醒記得輕聲細語拍照喔）。'
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            id: 'd9-4', time: '18:00 - 19:00', title: '安妮之家 Anne Frank House', icon: 'annefrank',
+                            hours: '09:00 – 22:00', costTag: '門票 €16.5',
+                            alertBadge: '⚠️ 很難搶票，約 1 個月前開搶',
+                            desc: '走進二戰時期隱藏在旋轉書櫃後方的真實密室，感受《安妮日記》的歷史重量。',
+                            story: '二戰期間安妮·法蘭克與家人為了躲避納粹迫害，在這棟運河屋的後宅密室躲藏了兩年多，並寫下動人的日記。',
+                            mapQuery: 'Anne Frank House Amsterdam'
+                        },
+                        {
+                            id: 'd9-5', time: '19:00 -', title: "晚餐 Restaurant 't Zwaantje", icon: 'dinner',
+                            hours: '16:30 – 22:30', costTag: '晚餐',
+                            desc: '在充滿復古荷蘭溫馨氣氛的經典小酒館，好好享受來到荷蘭的第一頓豐盛晚餐！',
+                            mapQuery: "Restaurant 't Zwaantje Amsterdam"
+                        }
+                    ]
+                },
+                {
+                    id: 'day-10',
+                    dayLabel: 'Day 10',
+                    date: '4/1（週四）',
+                    title: '鹿特丹現代建築＆海牙皇家藝術',
+                    emoji: '🧊',
+                    costSummary: '交通 €42.30｜門票 €23',
+                    tagline: '一日雙城超充實！白天看鹿特丹奇幻建築，下午到海牙見《戴珍珠耳環的少女》！',
+                    theme: {
+                        headerBg: '#D1FAE5',
+                        bodyBg: '#ECFDF5',
+                        storyBg: '#F4FCF8',
+                        accent: '#10B981',
+                        accentDark: '#047857',
+                        border: '#A7F3D0',
+                        tabActive: 'bg-emerald-400 text-emerald-950 border-emerald-500 shadow-sm'
+                    },
+                    items: [
+                        {
+                            id: 'd10-1', time: '08:00 - 09:30', title: '阿姆斯特丹 → 鹿特丹', icon: 'train',
+                            costTag: '交通費 €20.20',
+                            desc: '搭火車前往二戰後以大膽前衛現代建築聞名的港口城市鹿特丹。',
+                            mapQuery: 'Rotterdam Centraal'
+                        },
+                        {
+                            id: 'd10-2', time: '09:30 - 10:30', title: 'Art Depot Museum ＆ 天鵝橋打卡', icon: 'depot',
+                            costTag: '外觀打卡',
+                            desc: '全球首座全面對外開放的鏡面碗狀藝術倉庫，再散步到優雅的「天鵝橋」Erasmus Bridge 拍美照。',
+                            mapQuery: 'Depot Boijmans Van Beuningen Rotterdam'
+                        },
+                        {
+                            id: 'd10-3', time: '11:00 - 12:00', title: '方塊屋、鉛筆屋、鹿特丹圖書館打卡', icon: 'cubes',
+                            hours: '10:00 – 20:00', costTag: '入內 €3',
+                            desc: '傾斜 45 度的亮黃色森林方塊屋超級吸睛，一旁還有造型獨特的鉛筆屋與黃水管圖書館！',
+                            mapQuery: 'Kijk-Kubus Museum-house Rotterdam'
+                        },
+                        {
+                            id: 'd10-4', time: '12:00 - 13:30', title: 'Markthal 拱廊市場', icon: 'markthal',
+                            hours: '10:00 – 20:00', costTag: '午餐時間',
+                            desc: '抬頭就是超震撼的巨型水果花卉壁畫穹頂，各式荷蘭起司、炸魚、鬆餅美食一次滿足。',
+                            mapQuery: 'Markthal Rotterdam'
+                        },
+                        {
+                            id: 'd10-5', time: '13:30 - 14:00', title: '鹿特丹 → 海牙', icon: 'train',
+                            costTag: '交通費 €6.40',
+                            desc: '短短半小時車程前往荷蘭政治中心與皇家城市——海牙（Den Haag）。',
+                            mapQuery: 'Den Haag Centraal'
+                        },
+                        {
+                            id: 'd10-6', time: '14:00 - 15:00', title: '海牙唐人街', icon: 'chinatown',
+                            costTag: '市區散策',
+                            desc: '穿過充滿東方韻味的中式牌樓，逛逛特色小店、補充能量再出發美術館。',
+                            mapQuery: 'Chinatown The Hague'
+                        },
+                        {
+                            id: 'd10-7', time: '15:00 - 18:00', title: '莫瑞泰斯皇家美術館 Mauritshuis', icon: 'pearl',
+                            hours: '10:00 – 18:00', costTag: '門票 €20',
+                            desc: '位於海牙國會大廈旁的 17 世紀古典建築，被譽為荷蘭最精緻的小型美術館。',
+                            mapQuery: 'Mauritshuis The Hague',
+                            expandable: {
+                                btnLabel: '✨ 點我看必看展品與歷史小故事',
+                                intro: '位於海牙國會大廈旁的 17 世紀古典建築，小而美且每一幅都是荷蘭黃金時代精品，精選 7 大必看名作！',
+                                highlights: [
+                                    {
+                                        id: 'ex-mh-1', title: '維梅爾《戴珍珠耳環的少女》', era: 'c. 1665年',
+                                        look: '深黑背景襯托出少女回眸微啟雙唇的生動眼神，最神奇的是那顆「珍珠耳環」其實只有兩筆白光點，近看像純顏料、退後一步卻圓潤發亮！',
+                                        story: '這不是某位真實貴族小姐的肖像，而是 17 世紀流行的「表情畫（Tronie）」，用來展現異國頭巾與神秘神韻。1902 年它甚至在拍賣會上只花了 2 荷蘭盾就被買下，如今已是無價國寶。'
+                                    },
+                                    {
+                                        id: 'ex-mh-2', title: '維梅爾《台夫特風景》', era: 'c. 1660–1661年',
+                                        look: '上方厚重雲層與陽光穿透後照亮紅屋頂的金色光芒形成絕美對比，河面倒影溫柔靜謐，彷彿能聽見空氣流動。',
+                                        story: '描繪的正是維梅爾一生居住的家鄉台夫特城。他為了構圖和諧微微調整了建築物的真實位置，讓它成為藝術史上最經典的黃金時代城市風景畫之一。'
+                                    },
+                                    {
+                                        id: 'ex-mh-3', title: '林布蘭《尼古拉斯・杜爾博士的解剖學課》', era: '1632年',
+                                        look: '醫師群不再呆板直視觀眾，而是紛紛前傾探頭、目光專注在手部肌腱解剖示範上，光線宛如舞台聚光燈精準打在臉龐與教材上。',
+                                        story: '這幅畫讓年僅 26 歲的林布蘭一舉成名！畫中的解剖學示範在當時是一年一度盛大的公開活動，參加的外科醫師公會成員們還各自付費讓自己入畫呢。'
+                                    },
+                                    {
+                                        id: 'ex-mh-4', title: '卡雷爾・法布里蒂烏斯《金翅雀》', era: '1654年',
+                                        look: '比明信片還小的木板上，黃黑相間的小金翅雀羽翼立體逼真，細小的金屬鍊條與牆面陰影呈現驚人的「錯視畫」魔法。',
+                                        story: '法布里蒂烏斯是林布蘭最傑出的學生之一，可惜同年台夫特火藥庫大爆炸摧毀了他的工作室，本人不幸罹難，這幅小巧珍貴的《金翅雀》奇蹟似倖存下來，更成為同名普立茲獎小說靈感。'
+                                    },
+                                    {
+                                        id: 'ex-mh-5', title: '保羅斯・波特《公牛》', era: '1647年',
+                                        look: '與實際動物幾乎等比例的巨幅尺寸！細看公牛鼻翼上的反光、皮毛紋理、甚至身邊飛舞的蒼蠅，寫實程度令人嘖嘖稱奇。',
+                                        story: '難以想像波特畫出這幅氣勢磅礡的動物巨作時才年僅 22 歲！18 世紀末拿破崙軍隊甚至曾將它當作戰利品運回巴黎羅浮宮，直到戰後才風光歸還荷蘭。'
+                                    },
+                                    {
+                                        id: 'ex-mh-6', title: '揚・斯汀《如同老人唱，年輕人跟著吹》', era: 'c. 1663–1665年',
+                                        look: '充滿活力與戲劇感的家庭餐桌！長輩們舉杯高歌、孩子好奇模仿吹奏樂器，桌下連可愛的小狗都像在湊熱鬧。',
+                                        story: '莫瑞泰斯館藏的這一幅以鮮明幽默的筆調呼應當時的荷蘭諺語，提醒大人的一舉一動都會被孩子學起來，畫中舉杯微笑的紅衣男子還被認為是揚・斯汀自己的自畫像！'
+                                    },
+                                    {
+                                        id: 'ex-mh-7', title: '小漢斯・霍爾拜因《羅伯特・切斯曼肖像》', era: '1533年',
+                                        look: '鮮豔的寶藍色背景把人物輪廓襯托得格外俐落，主角左手戴著厚皮手套、上面站著一隻眼神銳利的獵鷹，羽毛質感超級細膩。',
+                                        story: '切斯曼是英王亨利八世的宮廷御用養鷹師（Royal Falconer）。霍爾拜因以德國文藝復興大師的精準寫實功力，把貴族紳士的沈穩氣質與皇家職務象徵完美定格。'
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            id: 'd10-8', time: '18:00 - 19:00', title: '騎士廳與霍夫維弗湖拍照', icon: 'ridderzaal',
+                            costTag: '湖畔拍照',
+                            desc: '黃昏時刻在湖畔捕捉中世紀騎士廳建築的絕美倒影，氣氛超級浪漫！',
+                            mapQuery: 'Binnenhof Ridderzaal The Hague'
+                        },
+                        {
+                            id: 'd10-9', time: '19:00 - 20:30', title: '海牙 → 阿姆斯特丹', icon: 'train',
+                            costTag: '交通費 €15.70',
+                            desc: '搭乘火車返回阿姆斯特丹，結束充實又精彩的雙城藝術建築之旅。',
+                            mapQuery: 'Amsterdam Centraal'
+                        },
+                        {
+                            id: 'd10-10', time: '20:30 -', title: '吃超市', icon: 'market',
+                            hours: '09:00 – 22:00', costTag: '晚餐＆採買',
+                            desc: '逛逛荷蘭國民超市 Albert Heijn，買點現烤麵包、起司、草莓或荷蘭焦糖煎餅當宵夜！',
+                            mapQuery: 'Albert Heijn Amsterdam'
+                        }
+                    ]
+                },
+                {
+                    id: 'day-11',
+                    dayLabel: 'Day 11',
+                    date: '4/2（週五）',
+                    title: '風車村＋阿姆斯特丹',
+                    emoji: '🌬️',
+                    costSummary: '交通 €4.20｜門票 €39.50',
+                    tagline: '上午擁抱經典荷蘭風車與木鞋起司，下午沉浸梵谷燦爛色彩，晚上感受夜生活文化。',
+                    theme: {
+                        headerBg: '#EDE9FE',
+                        bodyBg: '#F5F3FF',
+                        storyBg: '#FAF8FF',
+                        accent: '#8B5CF6',
+                        accentDark: '#5B21B6',
+                        border: '#DDD6FE',
+                        tabActive: 'bg-violet-400 text-white border-violet-500 shadow-sm'
+                    },
+                    items: [
+                        {
+                            id: 'd11-1', time: '08:30 - 09:30', title: '住宿 → 風車村', icon: 'train',
+                            costTag: '交通費 €4.20',
+                            desc: '一早搭車前往如明信片般的贊斯安斯風車村，避開午後最洶湧的觀光人潮。',
+                            mapQuery: 'Zaanse Schans'
+                        },
+                        {
+                            id: 'd11-2', time: '09:30 - 13:30', title: '風車村 Zaanse Schans', icon: 'windmill',
+                            costTag: '免費園區',
+                            desc: '必逛可愛木鞋工廠、起司工坊免費試吃，以及沿河排開的荷蘭傳統風車群。',
+                            mapQuery: 'Zaanse Schans Windmills'
+                        },
+                        {
+                            id: 'd11-3', time: '13:30 - 14:30', title: '風車村 → 梵谷博物館', icon: 'train',
+                            costTag: '移動轉乘',
+                            desc: '返回阿姆斯特丹市區，前往博物館廣場準備展開梵谷藝術之旅。',
+                            mapQuery: 'Van Gogh Museum Amsterdam'
+                        },
+                        {
+                            id: 'd11-4', time: '15:00 - 17:30', title: '梵谷美術館 Van Gogh Museum', icon: 'vangogh',
+                            hours: '09:00 – 18:00', costTag: '門票 €25',
+                            desc: '全球最大梵谷作品收藏，依生平與弟弟西奧的書信編排，帶你走進梵谷的內心世界。',
+                            mapQuery: 'Van Gogh Museum Amsterdam',
+                            expandable: {
+                                btnLabel: '✨ 點我看必看展品與歷史小故事',
+                                intro: '全球最大梵谷作品收藏（約 200 幅油畫、400 幅素描與 700 封書信），精選 8 大必看代表作！',
+                                highlights: [
+                                    {
+                                        id: 'ex-vg-1', title: '《吃馬鈴薯的人》（The Potato Eaters）', era: '1885年',
+                                        look: '昏黃煤油燈照亮農民粗糙的雙手與深邃臉龐，整體色調像帶泥土的馬鈴薯一樣厚實樸素，毫無虛假美化。',
+                                        story: '梵谷早期在荷蘭紐南創作的第一幅大型代表作。他在信中寫道，希望觀眾能感受到「這些吃馬鈴薯的人，正是用同一雙手去耕耘土地的」。'
+                                    },
+                                    {
+                                        id: 'ex-vg-2', title: '《向日葵》（Sunflowers）', era: '1889年',
+                                        look: '挑戰幾乎「全黃色」的單色調構圖！從淺檸檬黃、亮鉻黃到赭褐色，每一片花瓣都像在燃燒著生命的溫度。',
+                                        story: '這是梵谷在阿爾勒期間為了裝飾「黃房子」、迎接好友高更到來而畫的系列。阿姆斯特丹館藏這幅是他後來重繪的珍貴版本，對梵谷而言向日葵象徵著感謝與友誼。'
+                                    },
+                                    {
+                                        id: 'ex-vg-3', title: '《在亞爾的臥室》（The Bedroom）', era: '1888年',
+                                        look: '地板微微傾斜、牆壁帶著輕快淡藍色，搭配溫馨的黃色床架與紅被單，色彩簡潔平塗卻充滿療癒舒適的空間感。',
+                                        story: '這是梵谷搬進南法阿爾勒「黃房子」後的真實房間。他特地寫信給弟弟西奧說，希望這幅畫能讓人一眼就感受到「絕對的休息與安寧」。'
+                                    },
+                                    {
+                                        id: 'ex-vg-4', title: '《杏花》（Almond Blossom）', era: '1890年',
+                                        look: '柔美粉藍晴空襯托出盛開的潔白杏花枝椏，明顯受到日本浮世繪構圖與優雅線條的啟發，是全館最夢幻溫柔的畫作。',
+                                        story: '1890 年梵谷收到弟弟西奧的喜訊，得知姪子順利誕生且以自己的名字「文森」命名，欣喜萬分的他立刻畫下這幅象徵春天與新生命希望的作品送給小姪子！'
+                                    },
+                                    {
+                                        id: 'ex-vg-5', title: '《麥田群鴉》（Wheatfield with Crows）', era: '1890年',
+                                        look: '深藍暗湧的天空、金黃波浪般的麥田，三條岔路彷彿沒有盡頭，加上成群飛起的黑鴉，強烈粗獷的筆觸帶來極大情緒張力。',
+                                        story: '常被誤認為是梵谷逝世前的最後一幅畫，其實創作時間稍微早一些。他在給西奧的信中寫到，這片廣闊天空下的麥田表達了孤獨與哀傷，卻也同時讚美鄉間的健康與生命力。'
+                                    },
+                                    {
+                                        id: 'ex-vg-6', title: '《戴灰氈帽的自畫像》', era: '1887–1888年',
+                                        look: '仔細看臉龐與背景上放射狀的短促點彩筆觸！藍、橘、黃色並置在畫布上，眼神直視觀眾，充滿實驗性與現代感。',
+                                        story: '巴黎時期的梵谷因為請不起模特兒，只好頻繁畫自己練習新學到的印象派與點彩技法。這幅是他早期邁向「色彩解放」時期最具代表性的自畫像。'
+                                    },
+                                    {
+                                        id: 'ex-vg-7', title: '《黃房子》（The Yellow House）', era: '1888年',
+                                        look: '蔚藍如寶石的南法天空襯托著亮眼的鵝黃色小屋，窗戶微微開著彷彿正在等待客人光臨，構圖明亮充滿活力。',
+                                        story: '這是梵谷在阿爾勒租下、夢想打造「南方藝術家工作室」的家。他希望所有志同道合的畫家都能住在這裡一起創作，雖然夢想最後未能實現，卻留下了這段最燦爛的色彩記憶。'
+                                    },
+                                    {
+                                        id: 'ex-vg-8', title: '《鳶尾花》（Irises）', era: '1890年',
+                                        look: '原本應該呈現鮮豔紫色的花朵，現在帶有淡雅柔和的粉藍色調，搭配暖黃色背景形成超美的補色對比！',
+                                        story: '這是梵谷在聖雷米療養院時期繪製的靜物習作。因為當時使用的「紅色色料」隨著時間自然褪色，才從原本濃郁的藍紫色變成了我們今天看到的夢幻藍色鳶尾花喔。'
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            id: 'd11-5', time: '18:00 - 19:30', title: '晚餐時間', icon: 'dinner',
+                            costTag: '晚餐',
+                            desc: '在博物館廣場周邊或運河區找間喜歡的小店，悠閒補充體力。',
+                            mapQuery: 'Amsterdam restaurants near Museumplein'
+                        },
+                        {
+                            id: 'd11-6', time: '19:30 - 21:00', title: '紅燈區＋紅燈區博物館', icon: 'redlight',
+                            costTag: '門票 €14.50',
+                            desc: '走訪阿姆斯特丹獨特的歷史文化街區，並透過紅燈區博物館了解這項產業的背後故事。',
+                            mapQuery: 'Red Light Secrets Museum of Prostitution Amsterdam'
+                        },
+                        {
+                            id: 'd11-7', time: '21:00 -', title: '超市', icon: 'market',
+                            costTag: '備好明日午餐',
+                            desc: '記得買好隔天去庫肯霍夫花園野餐的麵包與飲料喔！',
+                            mapQuery: 'Albert Heijn Amsterdam'
+                        }
+                    ]
+                },
+                {
+                    id: 'day-12',
+                    dayLabel: 'Day 12',
+                    date: '4/3（週六）',
+                    title: '庫肯霍夫＋阿姆斯特丹市區',
+                    emoji: '🌷',
+                    costSummary: 'KKDAY $1,659（或官方 €38.5）',
+                    tagline: '春季限定夢幻鬱金香花海！下午回到市區漫步運河與百年蘋果派名店！',
+                    theme: {
+                        headerBg: '#FCE7F3',
+                        bodyBg: '#FDF2F8',
+                        storyBg: '#FFF6FA',
+                        accent: '#EC4899',
+                        accentDark: '#9D174D',
+                        border: '#FBCFE8',
+                        tabActive: 'bg-pink-400 text-white border-pink-500 shadow-sm'
+                    },
+                    items: [
+                        {
+                            id: 'd12-1', time: '07:30 - 08:00', title: '住宿 → RAI', icon: 'bus',
+                            costTag: 'KKDAY $1,659｜官方 €38.5',
+                            desc: '前往 Amsterdam RAI 搭乘官方直達接駁巴士，輕鬆前往春季限定的庫肯霍夫花園。',
+                            mapQuery: 'Amsterdam RAI'
+                        },
+                        {
+                            id: 'd12-2', time: '08:30 - 13:30', title: 'Keukenhof 花園遊＋午餐', icon: 'tulip',
+                            costTag: '含交通套票 / 門票',
+                            alertBadge: '🥖 提醒：午餐帶麵包去吃，旺季務必提前上網訂票',
+                            desc: '春季限定的夢幻花海，園區盛開約 700 萬株各色鬱金香與球莖花卉，搭配風車與水道！',
+                            mapQuery: 'Keukenhof Lisse',
+                            expandable: {
+                                btnLabel: '✨ 點我看必看亮點與拍照攻略',
+                                intro: '春季限定的夢幻花海，園區盛開約 700 萬株球莖花卉，精選 7 大園區亮點與荷蘭鬱金香傳奇歷史！',
+                                highlights: [
+                                    {
+                                        id: 'ex-kk-1', title: '歷史風車與遠眺花田（Keukenhof Windmill）', era: '1892年建造',
+                                        look: '爬上風車木造陽台就能將一整望無際的彩虹條紋鬱金香花田盡收眼底，是全園最經典的明信片機位！',
+                                        story: '這座風車最初建於 1892 年格羅寧根地區用來抽水排澇，1957 年由荷美郵輪公司捐贈遷移至庫肯霍夫園區，成為守護花海的地標。'
+                                    },
+                                    {
+                                        id: 'ex-kk-2', title: '威廉・亞歷山大館（Willem-Alexander Pavilion）', era: '園內最大溫室館',
+                                        look: '室內展出數百種罕見與最新培育的鬱金香、百合與孤挺花，色彩排列整齊壯觀，遇上飄雨天也能舒服拍美照。',
+                                        story: '以現任荷蘭國王命名，是庫肯霍夫規模最大的室內展館，每年花季最後階段還會舉辦盛大的全球最大百合花展！'
+                                    },
+                                    {
+                                        id: 'ex-kk-3', title: '碧翠絲館（Beatrix Pavilion）', era: '夢幻蘭花館',
+                                        look: '垂墜感十足的各式蘭花與熱帶花卉垂掛成空中花簾，搭配柔美粉紫燈光造景，浪漫氛圍滿分。',
+                                        story: '以荷蘭前女王碧翠絲命名，專門展示荷蘭蘭花種植者的頂尖培育技術，展現荷蘭除了鬱金香之外的花卉王國實力。'
+                                    },
+                                    {
+                                        id: 'ex-kk-4', title: '歷史花園（Historical Garden）', era: '四百年演化史',
+                                        look: '可以看到和今天圓潤杯狀很不一樣、花瓣細長尖銳且帶有火焰條紋的古老品種鬱金香，超級特別！',
+                                        story: '這裡重現了 16 世紀至今長達 400 年的鬱金香育種歷史，讓你親眼見證鬱金香如何從中亞野花變成席捲歐洲的夢幻花卉。'
+                                    },
+                                    {
+                                        id: 'ex-kk-5', title: '花田水道與踏石池（Water & Stepping Stones）', era: '人氣互動區',
+                                        look: '清澈池水中排列著圓形踏石，周圍被繽紛花叢包圍，站在踏石上拍出的花海倒影既俏皮又夢幻！',
+                                        story: '這區不只是可愛的拍照點，也融入了荷蘭「與水共存」的園林景觀巧思，提醒記得踩穩腳步拍美照喔。'
+                                    },
+                                    {
+                                        id: 'ex-kk-6', title: '靈感花園（Inspirational Gardens）', era: '迷你造景示範區',
+                                        look: '由多個不同主題的小型庭院組成（如波希米亞風、海邊小屋風、浪漫茶園風），每一區都是超級可愛的攝影棚。',
+                                        story: '專為參觀者提供居家園藝靈感而設計，每年會隨著庫肯霍夫的年度主題重新換裝，讓旅客把荷蘭花藝美學帶回家。'
+                                    },
+                                    {
+                                        id: 'ex-kk-7', title: '鬱金香狂熱與狩獵莊園歷史', era: '1637年＆15世紀',
+                                        look: '漫步園區草坪時，別忘了找找看園區裡保存的古樹與雅致莊園角落，這裡曾是貴族的私人森林。',
+                                        story: '「Keukenhof」原意為「廚房花園」，15 世紀時是女伯爵 Jacoba van Beieren 狩獵莊園旁種植香草蔬菜供城堡廚房使用的園地；而荷蘭更在 1637 年爆發史上著名的「鬱金香狂熱（Tulip Mania）」，一顆稀有條紋球莖的價格曾高達一棟運河豪宅！'
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            id: 'd12-3', time: '13:30 - 15:00', title: 'Keukenhof → 阿姆斯特丹', icon: 'bus',
+                            costTag: '接駁巴士回程',
+                            desc: '帶著滿手機的鬱金香美照與滿滿好心情，搭巴士返回阿姆斯特丹市區。',
+                            mapQuery: 'Amsterdam Centraal'
+                        },
+                        {
+                            id: 'd12-4', time: '15:00 - 17:30', title: '阿姆斯特丹市區散步路線', icon: 'walk',
+                            costTag: '經典徒步',
+                            desc: '一路串聯歷史建築、潮牌店、街頭美食與百貨商圈，一次打包市區精華！',
+                            routeStops: [
+                                { name: '中央車站', note: '紅磚文藝復興起點' },
+                                { name: 'Stüssy', note: '潮流服飾逛逛' },
+                                { name: '閣樓上的吾主', note: '藏身民宅的秘密天主堂' },
+                                { name: '老教堂', note: '市內最古老建築' },
+                                { name: 'Damrak 炸魚薯條', note: '必吃荷蘭國民點心' },
+                                { name: '女王百貨', note: '精品與伴手禮天堂' },
+                                { name: '水壩廣場', note: '皇宮前熱鬧地標' },
+                                { name: 'Kalverstraat', note: '人氣購物大街' }
+                            ],
+                            mapQuery: 'Dam Square Amsterdam'
+                        },
+                        {
+                            id: 'd12-5', time: '17:30 - 19:00', title: '晚餐時間', icon: 'dinner',
+                            costTag: '晚餐',
+                            desc: '找間舒服的運河旁餐廳，好好回顧這幾天在荷蘭的難忘旅程。',
+                            mapQuery: 'Amsterdam Jordaan restaurants'
+                        },
+                        {
+                            id: 'd12-6', time: '19:00 -', title: 'Winkel 43 / The Pancake Bakery、超市', icon: 'applepie',
+                            costTag: '甜點＆採買',
+                            desc: '必吃超厚實肉桂蘋果派配鮮奶油（Winkel 43）、荷蘭大煎餅，最後再到超市補齊伴手禮！',
+                            mapQuery: 'Winkel 43 Amsterdam'
+                        }
+                    ]
+                }
+            ];
+
+            // 計算總可勾選數量（主行程 28 項 + 可展開展品/亮點 30 項 = 58 項）
+            const totalItems = daysData.reduce((sum, d) => {
+                return sum + d.items.reduce((iSum, item) => {
+                    return iSum + 1 + (item.expandable ? item.expandable.highlights.length : 0);
+                }, 0);
+            }, 0);
+
+            let currentFilter = 'all';
+            let checkedSet = loadStamps();
+            let expandedSet = new Set(); // 預設收合
+
+            function loadStamps() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved) {
+                        const arr = JSON.parse(saved);
+                        if (Array.isArray(arr)) return new Set(arr);
+                    }
+                } catch (e) {
+                    // 忽略存取限制
+                }
+                return new Set();
+            }
+
+            function saveStamps() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(checkedSet)));
+                } catch (e) {
+                    // 忽略存取限制
+                }
+            }
+
+            let toastTimer = null;
+            function showToast(msg, icon = '✨') {
+                const toast = document.getElementById('toast');
+                const toastText = document.getElementById('toast-text');
+                const toastIcon = document.getElementById('toast-icon');
+                if (!toast || !toastText || !toastIcon) return;
+
+                toastIcon.textContent = icon;
+                toastText.textContent = msg;
+                toast.classList.remove('opacity-0', 'translate-y-3');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                    toast.classList.add('opacity-0', 'translate-y-3');
+                }, 1800);
+            }
+
+            function updateProgressUI() {
+                const count = checkedSet.size;
+                const percent = Math.round((count / totalItems) * 100);
+
+                const bar = document.getElementById('progress-bar');
+                const text = document.getElementById('progress-text');
+                const msg = document.getElementById('progress-msg');
+
+                if (bar) bar.style.width = `${percent}%`;
+                if (text) text.textContent = `${count} / ${totalItems}`;
+                if (msg) {
+                    if (count === 0) msg.textContent = `點擊行程與 30 個必看展品收集印章吧 ✨`;
+                    else if (count < 15) msg.textContent = '荷蘭冒險正式展開囉！繼續探索 🎈';
+                    else if (count < 30) msg.textContent = '已經完成快一半的行程與展品了 💖';
+                    else if (count < totalItems) msg.textContent = '太棒了！你快變成荷蘭藝術小達人了 🎉';
+                    else msg.textContent = `恭喜達成 ${totalItems}/${totalItems} 荷蘭四日遊＆展品全制霸 🏆🌷`;
+                }
+            }
+
+            function renderTabs() {
+                const container = document.getElementById('filter-tabs');
+                if (!container) return;
+
+                const tabs = [
+                    { id: 'all', label: `✨ 全部行程 (${totalItems})`, activeClass: 'bg-[#4A3F35] text-white border-[#4A3F35] shadow-sm' },
+                    ...daysData.map(d => ({
+                        id: d.id,
+                        label: `${d.emoji} ${d.dayLabel}`,
+                        activeClass: d.theme.tabActive
+                    }))
+                ];
+
+                container.innerHTML = tabs.map(tab => {
+                    const isActive = currentFilter === tab.id;
+                    return `
+                        <button
+                            type="button"
+                            data-filter="${tab.id}"
+                            class="filter-tab shrink-0 px-4 py-2 rounded-full text-sm font-bold border-2 transition-all cursor-pointer ${
+                                isActive
+                                    ? tab.activeClass
+                                    : 'bg-white text-[#6B5D51] border-amber-100 hover:border-amber-300'
+                            }"
+                        >
+                            ${tab.label}
+                        </button>
+                    `;
+                }).join('');
+
+                container.querySelectorAll('.filter-tab').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        currentFilter = btn.getAttribute('data-filter');
+                        renderTabs();
+                        renderDays();
+                        if (currentFilter !== 'all') {
+                            const section = document.getElementById(`section-${currentFilter}`);
+                            if (section) {
+                                const y = section.getBoundingClientRect().top + window.scrollY - 78;
+                                window.scrollTo({ top: y, behavior: 'smooth' });
+                            }
+                        } else {
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }
+                    });
+                });
+            }
+
+            function renderDays() {
+                const container = document.getElementById('days-container');
+                if (!container) return;
+
+                const visible = currentFilter === 'all'
+                    ? daysData
+                    : daysData.filter(d => d.id === currentFilter);
+
+                container.innerHTML = visible.map(day => {
+                    const t = day.theme;
+                    const dayTotal = day.items.reduce((s, item) => s + 1 + (item.expandable ? item.expandable.highlights.length : 0), 0);
+                    const dayChecked = day.items.reduce((s, item) => {
+                        let c = checkedSet.has(item.id) ? 1 : 0;
+                        if (item.expandable) {
+                            c += item.expandable.highlights.filter(h => checkedSet.has(h.id)).length;
+                        }
+                        return s + c;
+                    }, 0);
+
+                    const itemsHtml = day.items.map((item, idx) => {
+                        const isChecked = checkedSet.has(item.id);
+                        const patternClass = idx % 2 === 0 ? 'illust-dots' : 'illust-grid';
+                        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}`;
+                        const isExpanded = expandedSet.has(item.id);
+
+                        const routeStopsHtml = item.routeStops ? `
+                            <div class="mt-3 pt-2.5 border-t border-dashed" style="border-color: ${t.border};">
+                                <div class="text-xs font-black mb-2" style="color: ${t.accentDark};">🚶‍♀️ 散步路線迷你導覽：</div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    ${item.routeStops.map((stop, sIdx) => `
+                                        <span class="inline-flex items-center gap-1 bg-white border rounded-full px-2.5 py-1 text-[11px] shadow-xs" style="border-color: ${t.border};">
+                                            <strong class="text-[#4A3F35]">${stop.name}</strong>
+                                            <span class="text-[#8C7B6B]">(${stop.note})</span>
+                                        </span>
+                                        ${sIdx < item.routeStops.length - 1 ? `<span class="text-xs font-bold" style="color: ${t.accent};">→</span>` : ''}
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : '';
+
+                        const expandableHtml = item.expandable ? `
+                            <div class="mt-1">
+                                <button
+                                    type="button"
+                                    data-expand-id="${item.id}"
+                                    class="expand-toggle-btn w-full flex items-center justify-between px-4 py-2.5 rounded-2xl border-2 border-dashed text-xs sm:text-sm font-black transition-all cursor-pointer hover:opacity-90"
+                                    style="background-color: ${t.headerBg}; border-color: ${t.accent}; color: ${t.accentDark};"
+                                >
+                                    <span>${item.expandable.btnLabel}（共 ${item.expandable.highlights.length} 項）</span>
+                                    <span class="transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}">▼</span>
+                                </button>
+
+                                <div id="panel-${item.id}" class="expand-panel ${isExpanded ? 'open' : ''}">
+                                    <div class="expand-panel-inner">
+                                        <div class="mt-2.5 rounded-2xl p-3.5 sm:p-4 border-2 space-y-3" style="background-color: ${t.storyBg}; border-color: ${t.border};">
+                                            <p class="text-xs sm:text-[13px] text-[#5C4F44] leading-relaxed font-medium">
+                                                💡 ${item.expandable.intro}
+                                            </p>
+                                            <div class="grid grid-cols-1 gap-3">
+                                                ${item.expandable.highlights.map((h, hIdx) => {
+                                                    const hChecked = checkedSet.has(h.id);
+                                                    return `
+                                                        <div
+                                                            class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 flex flex-col gap-2.5 transition-all"
+                                                            style="border-color: ${hChecked ? t.accent : t.border};"
+                                                        >
+                                                            <!-- 展品標題列 + 年代標籤 + 獨立集章按鈕 -->
+                                                            <div class="flex items-start justify-between gap-2.5">
+                                                                <div class="min-w-0">
+                                                                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                                                        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-[10px] font-black text-white" style="background-color: ${t.accent};">
+                                                                            ${hIdx + 1}
+                                                                        </span>
+                                                                        <span class="inline-flex items-center text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full border" style="background-color: ${t.bodyBg}; color: ${t.accentDark}; border-color: ${t.border};">
+                                                                            ⏳ ${h.era}
+                                                                        </span>
+                                                                    </div>
+                                                                    <h4 class="text-sm sm:text-base font-black text-[#4A3F35] leading-snug">${h.title}</h4>
+                                                                </div>
+                                                                <button
+                                                                    type="button"
+                                                                    data-item-id="${h.id}"
+                                                                    data-item-title="${h.title}"
+                                                                    class="stamp-toggle-btn shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border-2 transition-all cursor-pointer active:scale-95"
+                                                                    style="${hChecked
+                                                                        ? `background-color: ${t.accent}; color: #FFFFFF; border-color: ${t.accent};`
+                                                                        : `background-color: #FFFFFF; color: ${t.accentDark}; border-color: ${t.border};`
+                                                                    }"
+                                                                    title="打卡這個必看亮點"
+                                                                >
+                                                                    <span>${hChecked ? '✔' : '💮'}</span>
+                                                                    <span class="hidden sm:inline">${hChecked ? '已集章' : '集章'}</span>
+                                                                </button>
+                                                            </div>
+
+                                                            <!-- 雙標籤小區塊：欣賞看點 & 歷史背景與小故事 -->
+                                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                                                                <div class="rounded-xl p-3 border" style="background-color: ${t.bodyBg}; border-color: ${t.border};">
+                                                                    <div class="text-[11px] font-black mb-1 flex items-center gap-1" style="color: ${t.accentDark};">
+                                                                        <span>👀</span> 欣賞看點
+                                                                    </div>
+                                                                    <p class="text-xs text-[#5C4F44] leading-relaxed">${h.look}</p>
+                                                                </div>
+                                                                <div class="rounded-xl p-3 border border-dashed" style="background-color: ${t.storyBg}; border-color: ${t.border};">
+                                                                    <div class="text-[11px] font-black mb-1 flex items-center gap-1" style="color: ${t.accentDark};">
+                                                                        <span>📜</span> 歷史背景與小故事
+                                                                    </div>
+                                                                    <p class="text-xs text-[#5C4F44] leading-relaxed">${h.story}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    `;
+                                                }).join('')}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        ` : '';
+
+                        return `
+                            <article
+                                class="sticker-card bg-white rounded-3xl p-4 border-2 flex flex-col gap-3 relative overflow-hidden"
+                                style="border-color: ${isChecked ? t.accent : t.border};"
+                            >
+                                <div class="flex flex-col sm:flex-row gap-4">
+                                    <!-- 100% 離線可愛 SVG 插畫圖卡 -->
+                                    <div
+                                        class="w-full sm:w-28 h-28 shrink-0 rounded-2xl ${patternClass} relative border-2 flex items-center justify-center p-2"
+                                        style="background-color: ${t.headerBg}; border-color: ${t.border};"
+                                    >
+                                        <div class="w-20 h-20 flex items-center justify-center">
+                                            ${svgIcons[item.icon] || ''}
+                                        </div>
+                                        ${isChecked ? `
+                                            <span
+                                                class="stamp-badge absolute bottom-1.5 right-1.5 text-white text-[10px] font-black px-2 py-0.5 rounded-full border-2 border-white shadow-sm"
+                                                style="background-color: ${t.accent};"
+                                            >
+                                                ✔ 已完成
+                                            </span>
+                                        ` : ''}
+                                    </div>
+
+                                    <!-- 行程時間、標籤、說明與按鈕 -->
+                                    <div class="flex-1 flex flex-col justify-between min-w-0">
+                                        <div>
+                                            <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                                                <span class="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-0.5 rounded-full text-white" style="background-color: ${t.accent};">
+                                                    🕒 ${item.time}
+                                                </span>
+                                                ${item.hours ? `
+                                                    <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full border bg-white text-[#5C4F44]" style="border-color: ${t.border};">
+                                                        營業 ${item.hours}
+                                                    </span>
+                                                ` : ''}
+                                                ${item.costTag ? `
+                                                    <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full border" style="background-color: ${t.bodyBg}; color: ${t.accentDark}; border-color: ${t.border};">
+                                                        💰 ${item.costTag}
+                                                    </span>
+                                                ` : ''}
+                                            </div>
+
+                                            ${item.alertBadge ? `
+                                                <div class="inline-flex items-center gap-1 bg-rose-50 border-2 border-rose-300 text-rose-700 text-xs font-black px-3 py-1 rounded-xl mb-1.5">
+                                                    ${item.alertBadge}
+                                                </div>
+                                            ` : ''}
+
+                                            <h3 class="text-base sm:text-lg font-black text-[#4A3F35] leading-snug">${item.title}</h3>
+                                            <p class="mt-1 text-sm text-[#5C4F44] leading-relaxed">${item.desc}</p>
+                                        </div>
+
+                                        <!-- 底部按鈕列 -->
+                                        <div class="mt-3 pt-1 flex flex-wrap items-center justify-end gap-2">
+                                            <a
+                                                href="${mapUrl}"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border-2 bg-white hover:bg-gray-50 transition-all text-[#4A3F35]"
+                                                style="border-color: ${t.border};"
+                                            >
+                                                <span>🗺️</span>
+                                                <span>在 Google 地圖開啟</span>
+                                            </a>
+                                            <button
+                                                type="button"
+                                                data-item-id="${item.id}"
+                                                data-item-title="${item.title}"
+                                                class="stamp-toggle-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border-2 transition-all cursor-pointer active:scale-95"
+                                                style="${isChecked
+                                                    ? `background-color: ${t.accent}; color: #FFFFFF; border-color: ${t.accent};`
+                                                    : `background-color: ${t.bodyBg}; color: ${t.accentDark}; border-color: ${t.border};`
+                                                }"
+                                            >
+                                                <span>${isChecked ? '✔' : '💮'}</span>
+                                                <span>${isChecked ? '已打卡' : '打卡收藏'}</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 歷史背景小故事（非展開型景點使用） -->
+                                ${item.story ? `
+                                    <div class="rounded-2xl p-3.5 border border-dashed" style="background-color: ${t.storyBg}; border-color: ${t.border};">
+                                        <div class="flex items-center gap-1.5 text-xs font-black mb-1" style="color: ${t.accentDark};">
+                                            <span>📖</span>
+                                            <span>歷史背景與小故事</span>
+                                        </div>
+                                        <p class="text-xs sm:text-[13px] text-[#5C4F44] leading-relaxed">${item.story}</p>
+                                    </div>
+                                ` : ''}
+
+                                <!-- 四大重點景點：可點開展開小區塊 -->
+                                ${expandableHtml}
+
+                                <!-- 迷你散步路線膠囊 -->
+                                ${routeStopsHtml}
+                            </article>
+                        `;
+                    }).join('');
+
+                    return `
+                        <section
+                            id="section-${day.id}"
+                            class="rounded-[2rem] border-2 overflow-hidden shadow-md"
+                            style="border-color: ${t.border}; background-color: ${t.bodyBg};"
+                        >
+                            <!-- 每日標題色塊區 -->
+                            <div class="px-5 py-5 sm:px-7 sm:py-6 border-b-2" style="background-color: ${t.headerBg}; border-color: ${t.border};">
+                                <div class="flex flex-wrap items-start justify-between gap-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/95 border-2 flex items-center justify-center text-2xl sm:text-3xl shadow-sm" style="border-color: ${t.border};">
+                                            ${day.emoji}
+                                        </div>
+                                        <div>
+                                            <div class="flex flex-wrap items-center gap-2">
+                                                <span class="text-xs font-black px-2.5 py-0.5 rounded-full text-white" style="background-color: ${t.accent};">${day.dayLabel}</span>
+                                                <span class="text-xs font-bold" style="color: ${t.accentDark};">${day.date}</span>
+                                            </div>
+                                            <h2 class="text-xl sm:text-2xl font-black text-[#4A3F35] mt-0.5">${day.title}</h2>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col items-end gap-1.5">
+                                        <span class="inline-flex items-center gap-1 bg-white/95 text-xs font-black px-3 py-1 rounded-full border-2 shadow-sm" style="border-color: ${t.border}; color: ${t.accentDark};">
+                                            <span>💮</span>
+                                            <span>${dayChecked} / ${dayTotal} 已完成</span>
+                                        </span>
+                                        <span class="inline-flex items-center gap-1 bg-white/80 text-[11px] font-bold px-2.5 py-0.5 rounded-full text-[#5C4F44]">
+                                            <span>💵</span>
+                                            <span>${day.costSummary}</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <p class="mt-3 text-sm text-[#5C4F44] leading-relaxed">${day.tagline}</p>
+                            </div>
+
+                            <!-- 每日行程卡片內容區 -->
+                            <div class="p-4 sm:p-6 space-y-4">
+                                ${itemsHtml}
+                            </div>
+                        </section>
+                    `;
+                }).join('');
+
+                // 綁定展開/收合按鈕事件
+                container.querySelectorAll('.expand-toggle-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.getAttribute('data-expand-id');
+                        if (expandedSet.has(id)) {
+                            expandedSet.delete(id);
+                        } else {
+                            expandedSet.add(id);
+                        }
+                        renderDays();
+                    });
+                });
+
+                // 綁定打卡按鈕（主行程 + 子展品共用）
+                container.querySelectorAll('.stamp-toggle-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.getAttribute('data-item-id');
+                        const title = btn.getAttribute('data-item-title');
+                        if (checkedSet.has(id)) {
+                            checkedSet.delete(id);
+                            showToast(`已取消「${title}」打卡`, '🫧');
+                        } else {
+                            checkedSet.add(id);
+                            showToast(`成功收集「${title}」印章！`, '💮');
+                        }
+                        saveStamps();
+                        updateProgressUI();
+                        renderDays();
+                    });
+                });
+            }
+
+            // 重置按鈕（雙擊確認，避免 confirm()）
+            let resetPending = false;
+            let resetTimer = null;
+            const resetBtn = document.getElementById('reset-btn');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                    if (checkedSet.size === 0) {
+                        showToast('目前還沒有打卡紀錄喔！', '🌸');
+                        return;
+                    }
+                    if (!resetPending) {
+                        resetPending = true;
+                        resetBtn.textContent = '再點一次確認重置';
+                        clearTimeout(resetTimer);
+                        resetTimer = setTimeout(() => {
+                            resetPending = false;
+                            resetBtn.textContent = '重置紀錄';
+                        }, 3000);
+                    } else {
+                        checkedSet.clear();
+                        saveStamps();
+                        updateProgressUI();
+                        renderDays();
+                        resetPending = false;
+                        resetBtn.textContent = '重置紀錄';
+                        clearTimeout(resetTimer);
+                        showToast('已重置所有集章紀錄', '🧹');
+                    }
+                });
+            }
+
+            // 初始化
+            updateProgressUI();
+            renderTabs();
+            renderDays();
+        })();
+    </script>
+</body>
+</html>
